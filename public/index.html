@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>GetNewQuotes</title>
+</head>
+<body>
+
+<h1>Better insurance starts with a simple conversation.</h1>
+
+<input id="name" placeholder="Name"><br>
+<input id="phone" placeholder="Phone"><br>
+<input id="email" placeholder="Email"><br>
+
+<select id="product">
+<option>Auto</option>
+<option>Home</option>
+<option>Commercial</option>
+<option>Life</option>
+</select><br>
+
+<button onclick="submitQuote()">Submit</button>
+
+<script>
+async function submitQuote() {
+  const res = await fetch("/api/submit-quote", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      name: document.getElementById("name").value,
+      phone: document.getElementById("phone").value,
+      email: document.getElementById("email").value,
+      product: document.getElementById("product").value
+    })
+  });
+
+  alert("Quote submitted");
+}
+</script>
+
+</body>
+</html>
